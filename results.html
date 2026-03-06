@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Election Real-time Results</title>
+
+    <!-- SAME THEME -->
+    <!-- Results page styling (dark theme) -->
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script defer src="./js/firebase.js"></script>
+    <script defer src="./js/results.js"></script>
+    <link rel="stylesheet" href="results.css">
+  </head>
+
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div>
+          <h1>Election Real-time Results</h1>
+          <p class="muted">Live vote count • Updates automatically</p>
+        </div>
+        <div class="row">
+          <a class="btn primary" href="dashboard.html">Back to Voting</a>
+          <button class="btn subtle" id="logoutBtn" type="button">
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="status-wrap">
+          <div class="status-pill">
+            <div class="status-title">Election Status</div>
+            <div class="status-live">LIVE</div>
+          </div>
+
+          <div class="status-pill">
+            <div class="status-title">Ends in</div>
+            <div class="status-time" id="countdown">--:--:--</div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <canvas id="resultsChart" height="110"></canvas>
+        </div>
+
+        <div class="legend muted small">
+          Tip: Results update in real-time from Firestore.
+        </div>
+      </section>
+
+      <footer class="credit muted small">© 2026 — Voting System</footer>
+    </div>
+  </body>
+</html>

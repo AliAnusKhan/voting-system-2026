@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Control Panel | Election 2026</title>
+    <link rel="stylesheet" href="election.css">
+    
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script defer src="js/firebase.js"></script>
+    <script defer src="js/admin.js"></script>
+</head>
+<body class="admin-body">
+    <div class="dashboard-wrapper">
+        <header class="stats-bar admin-header">
+            <div>
+                <h1>Admin Console</h1>
+                <p class="system-tag">Live Election Management</p>
+            </div>
+            <button class="logout-minimal" onclick="auth.signOut().then(()=>window.location.href='index.html')">Logout</button>
+        </header>
+
+        <div class="admin-grid">
+            <div class="stats-card">
+                <span class="stat-label">Total Registered Voters</span>
+                <h2 id="totalVoters">0</h2>
+            </div>
+            <div class="stats-card">
+                <span class="stat-label">Total Votes Cast</span>
+                <h2 id="totalVotesAdmin">0</h2>
+            </div>
+            <div class="stats-card">
+                <span class="stat-label">Turnout Percentage</span>
+                <h2 id="turnout">0%</h2>
+            </div>
+        </div>
+
+        <div class="results-visual">
+            <h3>Detailed Candidate Standings</h3>
+            <div class="chart-container">
+                <canvas id="adminChart"></canvas>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

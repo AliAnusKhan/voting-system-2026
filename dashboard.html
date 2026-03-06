@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistan National E-Voting Portal 2026</title>
+    <link rel="stylesheet" href="election.css">
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="bg-mesh">
+    <div class="mesh-orb orb1"></div>
+    <div class="mesh-orb orb2"></div>
+    <div class="mesh-orb orb3"></div>
+</div>
+
+<div class="app-shell">
+
+    <header class="main-header glass">
+        <div class="header-left">
+            <div class="pk-flag">
+                <svg viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+                    <rect width="22" height="60" fill="#ffffff"/>
+                    <rect x="22" width="68" height="60" fill="#01411C"/>
+                    <circle cx="55" cy="30" r="16" fill="white"/>
+                    <circle cx="62" cy="27" r="13" fill="#01411C"/>
+                    <polygon points="71,18 72.8,24 79,24 74,27.5 76,34 71,30 66,34 68,27.5 63,24 69.2,24" fill="white"/>
+                </svg>
+            </div>
+            <div class="brand-divider"></div>
+            <div class="header-text">
+                <div class="portal-eyebrow">Islamic Republic of Pakistan</div>
+                <h1>National E-Voting Portal <span class="year-chip">2026</span></h1>
+                <p class="cnic-display">CNIC: <span id="displayCnic">Verifying Identity...</span></p>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="security-badges">
+                <span class="badge badge-green">✓ CNIC Verified</span>
+                <span class="badge badge-white">🔒 Encrypted</span>
+                <span class="badge badge-white">☑ One Vote Only</span>
+            </div>
+            <div class="header-user">
+                <div class="live-dot-wrap"><span class="live-dot"></span> Live</div>
+                <span class="voter-greeting" id="welcomeUser">Voter</span>
+                <button class="btn-signout" onclick="auth.signOut().then(()=>window.location.href='index.html')">Sign Out</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-title-row">
+        <div>
+            <h2 class="section-title">General Election 2026 — Cast Your Vote</h2>
+            <p class="section-sub">Your vote is confidential, encrypted, and securely recorded on our national servers.</p>
+        </div>
+        <div class="crescent-deco">☽</div>
+    </div>
+
+    <div class="candidates-grid">
+
+        <div class="c-card glass" id="card-bushra" onclick="openModal('Bushra Jamal', 'Pakistan Insaf', '🖋️')">
+            <div class="card-glow glow-green"></div>
+            <div class="candidate-photo">🖋️</div>
+            <div class="card-body">
+                <div class="ballot-num">CANDIDATE 01</div>
+                <span class="party-tag tag-green">Pakistan Insaf</span>
+                <h3 class="candidate-name">Bushra Jamal</h3>
+                <p class="candidate-motto">"Integrity & Justice for all citizens of Pakistan."</p>
+                <button class="vote-btn btn-green"><span class="btn-icon">🗳</span> Cast Your Vote</button>
+            </div>
+        </div>
+
+        <div class="c-card glass" id="card-hammd" onclick="openModal('Hammd Sheikh', 'Tech Forward', '💻')">
+            <div class="card-glow glow-teal"></div>
+            <div class="candidate-photo">💻</div>
+            <div class="card-body">
+                <div class="ballot-num">CANDIDATE 02</div>
+                <span class="party-tag tag-teal">Tech Forward</span>
+                <h3 class="candidate-name">Hammd Sheikh</h3>
+                <p class="candidate-motto">"Empowering Pakistan through digital innovation."</p>
+                <button class="vote-btn btn-teal"><span class="btn-icon">🗳</span> Cast Your Vote</button>
+            </div>
+        </div>
+
+        <div class="c-card glass" id="card-laiba" onclick="openModal('Laiba Khan', 'Education First', '📖')">
+            <div class="card-glow glow-gold"></div>
+            <div class="candidate-photo">📖</div>
+            <div class="card-body">
+                <div class="ballot-num">CANDIDATE 03</div>
+                <span class="party-tag tag-gold">Education First</span>
+                <h3 class="candidate-name">Laiba Khan</h3>
+                <p class="candidate-motto">"Every child in Pakistan deserves quality education."</p>
+                <button class="vote-btn btn-gold"><span class="btn-icon">🗳</span> Cast Your Vote</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-card glass">
+            <div class="stat-icon">🗳️</div>
+            <div class="stat-info">
+                <div class="stat-val" id="statTotal">0</div>
+                <div class="stat-label">Total Votes Cast</div>
+            </div>
+        </div>
+        <div class="stat-card glass">
+            <div class="stat-icon">🏆</div>
+            <div class="stat-info">
+                <div class="stat-val" id="statLeading">—</div>
+                <div class="stat-label">Currently Leading</div>
+            </div>
+        </div>
+        <div class="stat-card glass">
+            <div class="stat-icon">📊</div>
+            <div class="stat-info">
+                <div class="stat-val" id="statParticipation">0%</div>
+                <div class="stat-label">Voter Participation</div>
+            </div>
+        </div>
+        <div class="stat-card glass">
+            <div class="stat-icon">🔐</div>
+            <div class="stat-info">
+                <div class="stat-val secure-val">SECURE</div>
+                <div class="stat-label">System Status</div>
+            </div>
+        </div>
+    </div>
+
+    <section class="analytics-section glass">
+        <div class="analytics-header">
+            <div>
+                <h3>Real-Time Election Statistics</h3>
+                <p class="analytics-sub">Live vote monitoring dashboard — updated instantly</p>
+            </div>
+            <div class="analytics-right">
+                <span class="live-badge"><span class="live-dot small"></span> Live Feed</span>
+                <span class="total-votes-chip" id="totalVotesMeta">0 votes cast</span>
+            </div>
+        </div>
+        <div class="chart-box">
+            <canvas id="votingChart"></canvas>
+        </div>
+    </section>
+
+    <footer class="portal-footer">
+        <span>🔒 256-bit SSL Encrypted</span>
+        <span>•</span>
+        <span>Election Commission of Pakistan</span>
+        <span>•</span>
+        <span>General Election 2026</span>
+    </footer>
+
+</div>
+
+<!-- Vote Confirmation Modal -->
+<div class="modal-overlay" id="voteModal">
+    <div class="modal-box glass">
+        <div class="modal-header">
+            <div class="modal-flag">
+                <svg viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg" style="width:54px;height:36px;display:block;border-radius:4px;">
+                    <rect width="22" height="60" fill="#ffffff"/>
+                    <rect x="22" width="68" height="60" fill="#01411C"/>
+                    <circle cx="55" cy="30" r="16" fill="white"/>
+                    <circle cx="62" cy="27" r="13" fill="#01411C"/>
+                    <polygon points="71,18 72.8,24 79,24 74,27.5 76,34 71,30 66,34 68,27.5 63,24 69.2,24" fill="white"/>
+                </svg>
+            </div>
+            <h3 class="modal-title">Confirm Your Vote</h3>
+            <p class="modal-sub">Pakistan National E-Voting Portal 2026</p>
+        </div>
+        <div class="modal-candidate-preview">
+            <div class="modal-emoji" id="modalEmoji">🖋️</div>
+            <div>
+                <div class="modal-cname" id="modalName">Bushra Jamal</div>
+                <div class="modal-party" id="modalParty">Pakistan Insaf</div>
+            </div>
+        </div>
+        <div class="modal-security-note">
+            <span>🔒</span>
+            <p>Your vote is <strong>confidential</strong> and securely recorded. This action cannot be undone.</p>
+        </div>
+        <div class="modal-actions">
+            <button class="modal-btn-cancel" onclick="closeModal()">Cancel</button>
+            <button class="modal-btn-confirm" id="modalConfirmBtn" onclick="confirmVote()">✓ Confirm Vote</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/firebase.js"></script>
+<script src="js/vote.js"></script>
+</body>
+</html>
